@@ -1,30 +1,13 @@
 #pragma once
 
 #include <atomic>
-#include <chrono>
 #include <condition_variable>
-#include <cstddef>
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <ctime>
-#include <fcntl.h>
 #include <filesystem>
-#include <fstream>
-#include <iomanip>
-#include <iostream>
-#include <memory>
 #include <mutex>
-#include <numeric>
 #include <opencv2/core.hpp>
-#include <opencv2/imgcodecs.hpp>
 #include <queue>
-#include <ratio>
-#include <sstream>
-#include <unistd.h>
 #include <utility>
 
-#include "config.h"
 #include "pipeline_element.hpp"
 
 class FrameWriter : public PipelineElement<std::pair<cv::Mat, cv::Mat>, void> {
@@ -44,7 +27,8 @@ private:
   // std::vector<double> _writing_times_msec;
 
 public:
-  FrameWriter(std::filesystem::path save_loc, Slot<std::pair<cv::Mat, cv::Mat>> input);
+  FrameWriter(std::filesystem::path save_loc,
+              Slot<std::pair<cv::Mat, cv::Mat>> input);
 
   virtual void work(std::pair<cv::Mat, cv::Mat> &&in) override;
 

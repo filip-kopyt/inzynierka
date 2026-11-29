@@ -1,19 +1,11 @@
 #include "performance_tests.h"
 
 #include <array>
-#include <cstddef>
 #include <filesystem>
 #include <fstream>
-#include <ios>
 #include <iostream>
-#include <opencv2/core/cvstd_wrapper.hpp>
-#include <opencv2/core/mat.hpp>
-#include <opencv2/cudastereo.hpp>
-#include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
 #include <opencv2/stereo.hpp>
-#include <opencv4/opencv2/core/base.hpp>
-#include <string>
 #include <utility>
 #include <vector>
 

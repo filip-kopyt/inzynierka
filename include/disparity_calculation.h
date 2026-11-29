@@ -1,7 +1,6 @@
 #pragma once
 
 #include <opencv2/calib3d.hpp>
-#include <opencv2/core/cvstd_wrapper.hpp>
 #include <opencv2/core/mat.hpp>
 #include <opencv2/ximgproc/disparity_filter.hpp>
 #include <utility>

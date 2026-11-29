@@ -1,9 +1,11 @@
+#include <chrono>
 #include <iomanip>
 #include <ios>
 #include <iostream>
 #include <opencv2/cudastereo.hpp>
 #include <opencv2/stereo.hpp>
 #include <signal.h>
+#include <thread>
 
 #include "camera_rectify.h"
 #include "cuda_algs.h"
@@ -14,6 +16,7 @@
 #include "performance_tests.h"
 #include "stereo_camera.h"
 #include "video_display.h"
+#include "config.h"
 
 static bool running = true;
 
@@ -33,7 +36,7 @@ void run(std::vector<PipelineElementBase *> parts) {
   }
 
   while (running)
-    std::this_thread::yield();
+    std::this_thread::sleep_for(std::chrono::milliseconds(250));
 
   for (const auto &part : parts) {
     part->stop();
@@ -44,15 +47,8 @@ void run(std::vector<PipelineElementBase *> parts) {
   }
 }
 
-// int main() {
-//   int ndisp, iters, levels, nr_plane;
-//   cv::cuda::StereoConstantSpaceBP::estimateRecommendedParams(1600, 1300,
-//   ndisp, iters, levels, nr_plane); std::cout << ndisp << " " << iters << " "
-//   << levels << " " << nr_plane << "\n";
-// }
 
-#define PERF_TEST
-#ifndef PERF_TEST
+#if PERF_TEST == 0
 
 int main() {
   auto matcher = cv::StereoSGBM::create(0, 128, 1, 10, 40, 2, 16, 15, 50, 1);

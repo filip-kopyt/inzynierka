@@ -1,5 +1,10 @@
 #include "camera_rectify.h"
 
+#include <opencv2/imgproc.hpp>
+#include <opencv2/stereo.hpp>
+
+#include "config.h"
+
 CameraRectify::Output CameraRectify::work(CameraRectify::Input &&frames) {
   auto [left, right] = frames;
   cv::Mat left_out, right_out;
