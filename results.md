@@ -39,8 +39,13 @@
     - ultra degenerated
  - BM
    - std = 117.8499px
-   - trials = 500
+   - trials = 250
    - time = 21m 26.4s
    - params = {'block_size': 13, 'filter_radius': 1, 'filter_niter': 1}
    - notes:
     - close to "mean coverage" version
+ - BP
+   - std = 136.8936
+   - trails = 230
+   - time = 53m 29.3s
+   - params = {'iters': 3, 'levels': 5, 'nr_plane': 6, 'filter_radius': 2, 'filter_niter': 4}
