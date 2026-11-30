@@ -22,4 +22,4 @@
 #define CAM_BUF_SIZE (CAM_WIDTH * CAM_HEIGHT)
 
 // Run performance tests for different disparity algorithms
-#define PERF_TEST 1
+#define PERF_TEST 0
