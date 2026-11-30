@@ -20,5 +20,3 @@
 #define ENABLE_PWM_CONTROL 1
 
 #define PERF_TEST 1
-
-#define PERF_TEST 1
