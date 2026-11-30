@@ -62,7 +62,7 @@ static inline Remaps load_remaps() {
       .map_lx = map1x, .map_ly = map1y, .map_rx = map2x, .map_ry = map2y};
 }
 
-std::vector<std::pair<cv::Mat, cv::Mat>> load_dataset() {
+std::vector<std::pair<cv::Mat, cv::Mat>> load_dataset(float scale) {
   std::vector<std::pair<cv::Mat, cv::Mat>> ret;
   const auto remaps = load_remaps();
   std::cout << "dataset loading\n";
@@ -86,8 +86,8 @@ std::vector<std::pair<cv::Mat, cv::Mat>> load_dataset() {
       cv::remap(right, right_remapped, remaps.map_rx, remaps.map_ry,
                 cv::INTER_LINEAR);
 
-      cv::resize(left_remapped, left_scaled, cv::Size(), 0.25, 0.25, cv::INTER_AREA);
-      cv::resize(right_remapped, right_scaled, cv::Size(), 0.25, 0.25, cv::INTER_AREA);
+      cv::resize(left_remapped, left_scaled, cv::Size(), scale, scale, cv::INTER_AREA);
+      cv::resize(right_remapped, right_scaled, cv::Size(), scale, scale, cv::INTER_AREA);
 
       ret.push_back({left_scaled, right_scaled});
     }

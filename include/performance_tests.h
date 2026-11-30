@@ -9,7 +9,7 @@
 
 extern const size_t RUNS;
 
-std::vector<std::pair<cv::Mat, cv::Mat>> load_dataset();
+std::vector<std::pair<cv::Mat, cv::Mat>> load_dataset(float scale = 1);
 
 template <typename T>
 std::pair<float, float>

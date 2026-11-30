@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "pipeline_element.hpp"
+#include "config.h"
 
 using FileDescriptor = int;
 using BufferPtr = void *;

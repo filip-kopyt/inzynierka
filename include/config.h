@@ -17,7 +17,9 @@
 #define CAM_HEIGHT 1300
 #define CAM_BUF_SIZE (CAM_WIDTH * CAM_HEIGHT)
 
-#define ENABLE_PWM_CONTROL 0
+#define ENABLE_PWM_CONTROL 1
+
+#define PERF_TEST 1
 
 // Stop criteria
 // #define MAX_FRAMES 240

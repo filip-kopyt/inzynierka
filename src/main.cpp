@@ -51,13 +51,12 @@ void run(std::vector<PipelineElementBase *> parts) {
 //   << levels << " " << nr_plane << "\n";
 // }
 
-#define PERF_TEST
-#ifndef PERF_TEST
+#if PERF_TEST == 0
 
 int main() {
   auto matcher = cv::StereoSGBM::create(0, 128, 1, 10, 40, 2, 16, 15, 50, 1);
 
-  auto file_stream = FileStream("/home/filip-kopyt/jetson-data/frames0");
+  auto file_stream = StereoCamera();
   auto rectify = CameraRectify(file_stream.output(), "calibration.ext");
   auto disparity = DisparityCalculation(matcher, rectify.output());
   auto display = VideoDisplay(disparity.output());
@@ -67,69 +66,56 @@ int main() {
 
 #else
 
-int main() {
-  auto dataset = load_dataset();
+#define TEST_MATCHER_FILTER(name, matcher, filter, dataset)                    \
+  {                                                                            \
+    auto [average, std] = test_matcher(matcher, filter, dataset);              \
+    std::cout << name "+filter\tavg=" << std::setw(6) << average               \
+              << "ms std=" << std::setw(6) << std << "ms\n";                   \
+  }
 
+#define TEST_MATCHER(name, matcher, dataset)                                   \
+  {                                                                            \
+    auto [average, std] = test_matcher(matcher, dataset);                      \
+    std::cout << name "\t\tavg=" << std::setw(6) << average               \
+              << "ms std=" << std::setw(6) << std << "ms\n";                   \
+  }
+
+int main() {
   std::cout << std::fixed << std::setprecision(2);
-  {
-    auto matcher = cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
-                                             cv::cuda::StereoSGM::MODE_HH4);
-    auto filter = cv::cuda::createDisparityBilateralFilter();
-    auto [average, std] = test_matcher(matcher, filter, dataset);
-    std::cout << "SGM_HH4+filter  avg=" << std::setw(6) << average
-              << "ms std=" << std::setw(6) << std << "ms\n";
-  }
-  {
-    auto matcher = cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
-                                             cv::cuda::StereoSGM::MODE_HH4);
-    // auto filter = cv::cuda::createDisparityBilateralFilter();
-    auto [average, std] = test_matcher(matcher, dataset);
-    std::cout << "SGM_HH4         avg=" << std::setw(6) << average
-              << "ms std=" << std::setw(6) << std << "ms\n";
-  }
-  {
-    auto matcher = cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
-                                             cv::cuda::StereoSGM::MODE_HH);
-    auto filter = cv::cuda::createDisparityBilateralFilter();
-    auto [average, std] = test_matcher(matcher, filter, dataset);
-    std::cout << "SGM_HH+filter   avg=" << std::setw(6) << average
-              << "ms std=" << std::setw(6) << std << "ms\n";
-  }
-  {
-    auto matcher = cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
-                                             cv::cuda::StereoSGM::MODE_HH);
-    // auto filter = cv::cuda::createDisparityBilateralFilter();
-    auto [average, std] = test_matcher(matcher, dataset);
-    std::cout << "SGM_HH          avg=" << std::setw(6) << average
-              << "ms std=" << std::setw(6) << std << "ms\n";
-  }
-  {
-    auto matcher = cv::cuda::createStereoBM();
-    auto filter = cv::cuda::createDisparityBilateralFilter();
-    auto [average, std] = test_matcher(matcher, filter, dataset);
-    std::cout << "BM+filter       avg=" << std::setw(6) << average
-              << "ms std=" << std::setw(6) << std << "ms\n";
-  }
-  {
-    auto matcher = cv::cuda::createStereoBM();
-    // auto filter = cv::cuda::createDisparityBilateralFilter();
-    auto [average, std] = test_matcher(matcher, dataset);
-    std::cout << "BM              avg=" << std::setw(6) << average
-              << "ms std=" << std::setw(6) << std << "ms\n";
-  }
-  {
-    auto matcher = cv::cuda::createStereoConstantSpaceBP();
-    auto filter = cv::cuda::createDisparityBilateralFilter();
-    auto [average, std] = test_matcher(matcher, filter, dataset);
-    std::cout << "BP+filter       avg=" << std::setw(6) << average
-              << "ms std=" << std::setw(6) << std << "ms\n";
-  }
-  {
-    auto matcher = cv::cuda::createStereoConstantSpaceBP();
-    // auto filter = cv::cuda::createDisparityBilateralFilter();
-    auto [average, std] = test_matcher(matcher, dataset);
-    std::cout << "BP              avg=" << std::setw(6) << average
-              << "ms std=" << std::setw(6) << std << "ms\n";
+
+  for (float scale : {1.0f, 0.75f, 0.5f, 0.25f}) {
+    auto dataset = load_dataset(scale);
+
+    std::cout << "\n=== Scale x" << scale << " ===\n";
+
+    TEST_MATCHER("SGM_HH4",
+                 cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
+                                           cv::cuda::StereoSGM::MODE_HH4),
+                 dataset);
+
+    TEST_MATCHER_FILTER("SGM_HH4",
+                        cv::cuda::createStereoSGM(
+                            0, 128, 10, 120, 5, cv::cuda::StereoSGM::MODE_HH4),
+                        cv::cuda::createDisparityBilateralFilter(), dataset);
+    TEST_MATCHER("SGM_HH",
+                 cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
+                                           cv::cuda::StereoSGM::MODE_HH),
+                 dataset);
+
+    TEST_MATCHER_FILTER("SGM_HH",
+                        cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
+                                                  cv::cuda::StereoSGM::MODE_HH),
+                        cv::cuda::createDisparityBilateralFilter(), dataset);
+
+    TEST_MATCHER("BM", cv::cuda::createStereoBM(), dataset);
+
+    TEST_MATCHER_FILTER("BM", cv::cuda::createStereoBM(),
+                        cv::cuda::createDisparityBilateralFilter(), dataset);
+
+    TEST_MATCHER("BP", cv::cuda::createStereoConstantSpaceBP(), dataset);
+
+    TEST_MATCHER_FILTER("BP", cv::cuda::createStereoConstantSpaceBP(),
+                        cv::cuda::createDisparityBilateralFilter(), dataset);
   }
 }
 

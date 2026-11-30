@@ -57,6 +57,17 @@ BM              avg= 16.87ms std=  0.25ms
 BP+filter       avg=342.44ms std= 10.43ms
 BP              avg=343.91ms std=  6.10ms
 ```
+## Scale x0.75
+```
+SGM_HH4+filter  avg= 34.58ms std=  4.79ms
+SGM_HH4         avg= 17.86ms std=  6.50ms
+SGM_HH+filter   avg= 54.68ms std=  8.49ms
+SGM_HH          avg= 34.67ms std= 11.95ms
+BM+filter       avg= 12.56ms std=  0.18ms
+BM              avg=  9.55ms std=  0.18ms
+BP+filter       avg=203.64ms std=  5.45ms
+BP              avg=204.66ms std=  1.74ms
+```
 ## Scale x0.5
 ```
 SGM_HH4+filter  avg= 15.67ms std=  2.32ms
