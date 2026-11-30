@@ -13,7 +13,7 @@ CameraRectify::Output CameraRectify::work(CameraRectify::Input &&frames) {
   return {left_out, right_out};
 }
 
-CameraRectify::CameraRectify(Slot<PipelineElement::Input> input,
+CameraRectify::CameraRectify(Channel<PipelineElement::Input> input,
                              std::filesystem::path calibration_file)
     : PipelineElement(std::move(input)) {
   cv::FileStorage file(calibration_file, cv::FileStorage::READ);

@@ -10,6 +10,7 @@
 
 #include "pipeline_element.hpp"
 
+// Writes frames to the specified folder
 class FrameWriter : public PipelineElement<std::pair<cv::Mat, cv::Mat>, void> {
 private:
   std::atomic<int> _counter = 0;
@@ -28,7 +29,7 @@ private:
 
 public:
   FrameWriter(std::filesystem::path save_loc,
-              Slot<std::pair<cv::Mat, cv::Mat>> input);
+              Channel<std::pair<cv::Mat, cv::Mat>> input);
 
   virtual void work(std::pair<cv::Mat, cv::Mat> &&in) override;
 

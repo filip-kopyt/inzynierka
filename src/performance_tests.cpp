@@ -22,9 +22,11 @@ struct Remaps {
   cv::Mat map_rx, map_ry;
 };
 
+// Where are the frames
 const std::filesystem::path DATA_FOLDER = "/home/noembedded/tests/multithreaded_cameras_reading/SSD";
-
+// How many times to repeat calculating disparity for one frames
 const size_t RUNS = 10;
+// Which frames to use in testing the performance
 const std::array DATA_SERIES = {
     DataRange{.series_id = 0, .start_frame_id = 50, .end_frame_id = 100},
 };

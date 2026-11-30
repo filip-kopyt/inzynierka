@@ -9,10 +9,13 @@
 
 extern const size_t RUNS;
 
+using Mean = double;
+using StandardDeviation = double;
+
 std::vector<std::pair<cv::Mat, cv::Mat>> load_dataset(float scale = 1);
 
 template <typename T>
-std::pair<float, float>
+std::pair<Mean, StandardDeviation>
 test_matcher(T matcher, cv::Ptr<cv::cuda::DisparityBilateralFilter> filter,
              const std::vector<std::pair<cv::Mat, cv::Mat>> &dataset) {
   std::vector<float> times;
@@ -46,7 +49,7 @@ test_matcher(T matcher, cv::Ptr<cv::cuda::DisparityBilateralFilter> filter,
 }
 
 template <typename T>
-std::pair<float, float>
+std::pair<Mean, StandardDeviation>
 test_matcher(T matcher,
              const std::vector<std::pair<cv::Mat, cv::Mat>> &dataset) {
   std::vector<float> times;
@@ -54,7 +57,6 @@ test_matcher(T matcher,
 
   for (size_t run = 0; run < RUNS; run++) {
     for (const auto &[left, right] : dataset) {
-      // cv::cuda::Stream stream;
       cv::cuda::GpuMat left_gpu, right_gpu, disp_gpu, disp_filtered_gpu;
 
       left_gpu.upload(left);
@@ -62,8 +64,6 @@ test_matcher(T matcher,
 
       auto start_time = std::chrono::high_resolution_clock::now();
       matcher->compute(left_gpu, right_gpu, disp_gpu); //, stream);
-      // filter->apply(disp_gpu, left_gpu, disp_filtered_gpu, stream);
-      // stream.waitForCompletion();
       std::chrono::duration<float, std::milli> time =
           std::chrono::high_resolution_clock::now() - start_time;
       times.push_back(time.count());

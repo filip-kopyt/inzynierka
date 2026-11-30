@@ -4,9 +4,10 @@
 
 #include "pipeline_element.hpp"
 
+// Displays received frames on the monitor
 class VideoDisplay : public PipelineElement<cv::Mat, void> {
 public:
-  VideoDisplay(Slot<cv::Mat> in) : PipelineElement(std::move(in)) {}
+  VideoDisplay(Channel<cv::Mat> in) : PipelineElement(std::move(in)) {}
 
   virtual void work(cv::Mat &&input) override;
 };

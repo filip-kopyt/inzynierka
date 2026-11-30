@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <opencv2/calib3d.hpp>
@@ -7,6 +8,7 @@
 
 #include "pipeline_element.hpp"
 
+// CPU-sided disparity calculation object, with optional WLS filtering
 class DisparityCalculation
     : public PipelineElement<std::pair<cv::Mat, cv::Mat>, cv::Mat> {
 private:
@@ -17,7 +19,7 @@ public:
   bool use_wls_filter = false;
 
   DisparityCalculation(cv::Ptr<cv::StereoMatcher> matcher,
-                       Slot<std::pair<cv::Mat, cv::Mat>> input);
+                       Channel<std::pair<cv::Mat, cv::Mat>> input);
 
   virtual cv::Mat work(std::pair<cv::Mat, cv::Mat> &&input) override;
 };

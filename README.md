@@ -18,4 +18,4 @@ Collection of tools used for offline processing/one time generation. List includ
 
 ## Requirements
  - OpenCV 5.0.0 compiled with CUDA support and python bindings
- - Python enviroment with above OpenCV version and extra libraries: numpy, optuna, matplotlib
+ - Python 3.14 enviroment with above OpenCV version and extra libraries: numpy, optuna, matplotlib

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <gpiod.hpp>
 #include <opencv2/core/mat.hpp>
 #include <thread>
@@ -10,12 +11,14 @@
 
 using FileDescriptor = int;
 using BufferPtr = void *;
+using Timestamp = uint64_t;
 
+// Synchronizes two cameras and publishes their frames as a `std::pair`
 class StereoCamera : public PipelineElement<void, std::pair<cv::Mat, cv::Mat>> {
 private:
-  struct CameraMeta {
+  struct MonoCamera {
     std::thread collection_thread;
-    Slot<cv::Mat> sink = std::make_shared<SlotInner<cv::Mat>>();
+    Channel<cv::Mat> sink = make_channel<cv::Mat>();
     BufferPtr buffer;
     FileDescriptor fd;
     bool running = true;
@@ -23,7 +26,7 @@ private:
     void loop();
   };
 
-  CameraMeta left, right;
+  MonoCamera left, right;
 
 #if ENABLE_PWM_CONTROL
   gpiod::chip _gpio_chip{"/dev/gpiochip0"};

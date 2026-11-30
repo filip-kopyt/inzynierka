@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <MiniPID.h>
@@ -6,6 +7,7 @@
 
 #include "stereo_camera.h"
 
+// PID regulator for camera exposure control
 class ExposureRegulator
     : public PipelineElement<std::pair<cv::Mat, cv::Mat>, void> {
 private:
@@ -15,7 +17,7 @@ private:
   double _exposure = 400;
 
 public:
-  ExposureRegulator(Slot<std::pair<cv::Mat, cv::Mat>> input,
+  ExposureRegulator(Channel<std::pair<cv::Mat, cv::Mat>> input,
                     StereoCamera &cams, double p, double i, double d);
 
   virtual void work(std::pair<cv::Mat, cv::Mat> &&frames) override;

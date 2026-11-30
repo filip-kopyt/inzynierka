@@ -14,6 +14,7 @@
 
 #include "config.h"
 
+// Playground function, please ignore
 void cuda_test() {
   cv::cuda::Stream stream;
 

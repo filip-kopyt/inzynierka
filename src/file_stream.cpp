@@ -29,7 +29,7 @@ FileStream::FileStream(std::filesystem::path frames_dir) : PipelineElement() {
             [&](const std::filesystem::path &a, const std::filesystem::path &b)
                 -> bool { return frame_number(a) < frame_number(b); });
 
-  for (const auto &path : paths | std::views::take(240)) {
+  for (const auto &path : paths) {
     auto file = std::ifstream(path, std::ios::binary);
     auto databuf = std::vector(std::istreambuf_iterator{file}, {});
     auto frame =

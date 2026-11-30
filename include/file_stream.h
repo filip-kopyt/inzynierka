@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <chrono>
@@ -8,6 +9,7 @@
 
 #include "pipeline_element.hpp"
 
+// Substitute for live stereo camera stream. Pulls the frames from the filesystem
 class FileStream : public PipelineElement<void, std::pair<cv::Mat, cv::Mat>> {
 private:
   std::vector<std::pair<cv::Mat, cv::Mat>> _frames;

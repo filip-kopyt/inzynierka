@@ -4,7 +4,7 @@
 
 #include "config.h"
 
-ExposureRegulator::ExposureRegulator(Slot<std::pair<cv::Mat, cv::Mat>> input,
+ExposureRegulator::ExposureRegulator(Channel<std::pair<cv::Mat, cv::Mat>> input,
                                      StereoCamera &cams, double p, double i,
                                      double d)
     : PipelineElement(std::move(input)), _pid(p, i, d), _cams(cams) {

@@ -19,7 +19,7 @@
   throw std::runtime_error(std::string(msg) + ": " + strerror(errno))
 
 static inline FileDescriptor get_camera_fd(int cam_index) {
-  int fd;
+  FileDescriptor fd;
   std::string path = "/dev/video" + std::to_string(cam_index);
   if ((fd = open(path.c_str(), O_RDWR)) < 0) {
     THROW("open " + path);
@@ -64,7 +64,7 @@ static inline void request_buffer(FileDescriptor fd) {
   }
 }
 
-static inline BufferPtr querry_buffer(FileDescriptor fd) {
+static inline BufferPtr query_buffer(FileDescriptor fd) {
   v4l2_buffer buf;
   memset(&buf, 0, sizeof(buf));
   buf.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
@@ -91,7 +91,7 @@ static inline void enable_streaming(FileDescriptor fd) {
   }
 }
 
-static inline uint64_t dequeue_buffer(FileDescriptor fd) {
+static inline Timestamp dequeue_buffer(FileDescriptor fd) {
   v4l2_buffer buf;
   memset(&buf, 0, sizeof(buf));
   buf.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
@@ -101,7 +101,7 @@ static inline uint64_t dequeue_buffer(FileDescriptor fd) {
     THROW("VIDIOC_DQBUF");
   }
   auto tv = buf.timestamp;
-  return (uint64_t)tv.tv_sec * 1000000 + tv.tv_usec;
+  return (Timestamp)tv.tv_sec * 1000000 + tv.tv_usec;
 }
 
 static inline void enqueue_buffer(FileDescriptor fd) {
@@ -122,7 +122,7 @@ init_camera(int camera_index) {
   auto fd = get_camera_fd(camera_index);
   define_format(fd);
   request_buffer(fd);
-  auto buf_ptr = querry_buffer(fd);
+  auto buf_ptr = query_buffer(fd);
   enqueue_buffer(fd);
   enable_streaming(fd);
   set_cam_ctrl(fd, CTRL_ID_TRIGGER_MODE, 1);
@@ -131,6 +131,7 @@ init_camera(int camera_index) {
 }
 
 #if ENABLE_PWM_CONTROL
+
 static inline gpiod::line setup_gpio(gpiod::chip &chip) {
   auto line = chip.get_line(GPIO_PWM_LINE_OFFSET);
   gpiod::line_request config;
@@ -143,6 +144,7 @@ static inline gpiod::line setup_gpio(gpiod::chip &chip) {
 void StereoCamera::enable_pwm() { _gpio_line.set_value(1); }
 
 void StereoCamera::disable_pwm() { _gpio_line.set_value(0); }
+
 #endif
 
 void StereoCamera::stop() {
@@ -154,13 +156,13 @@ void StereoCamera::stop() {
   right.collection_thread.join();
 }
 
-void StereoCamera::CameraMeta::loop() {
+void StereoCamera::MonoCamera::loop() {
   while (running) {
     dequeue_buffer(fd);
     auto frame =
         cv::Mat(cv::Size(CAM_WIDTH, CAM_HEIGHT), CV_8UC1, buffer).clone();
     enqueue_buffer(fd);
-    sink->push(frame);
+    sink->push(std::move(frame));
   }
 }
 
@@ -170,15 +172,20 @@ void StereoCamera::update_exposure(int value) {
 }
 
 std::pair<cv::Mat, cv::Mat> StereoCamera::work() {
+  // `this`, `left` and `right` have the same lifetime, so optional unpacking
+  // won't throw exception unless cameras stop working, at this point exception
+  // is the only way for us
   auto frame_l = *left.sink->pull();
   auto frame_r = *right.sink->pull();
   return {frame_l, frame_r};
 }
 
-static inline void flush_buffer(int fd) {
+static inline void flush_buffer(FileDescriptor fd) {
   int flags = fcntl(fd, F_GETFL);
   fcntl(fd, F_SETFL, flags | O_NONBLOCK);
 
+  // not sure if this is needed, but at most we are losing one second at start,
+  // so it's not a big deal
   int again_count = 0;
   while (again_count < 10) {
     struct v4l2_buffer buf;
@@ -230,6 +237,6 @@ StereoCamera::StereoCamera()
   enable_pwm();
 #endif
 
-  left.collection_thread = std::thread(&CameraMeta::loop, &left);
-  right.collection_thread = std::thread(&CameraMeta::loop, &right);
+  left.collection_thread = std::thread(&MonoCamera::loop, &left);
+  right.collection_thread = std::thread(&MonoCamera::loop, &right);
 }

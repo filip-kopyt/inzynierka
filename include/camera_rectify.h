@@ -6,6 +6,7 @@
 
 #include "pipeline_element.hpp"
 
+// Rectifies camera frames for later use
 class CameraRectify : public PipelineElement<std::pair<cv::Mat, cv::Mat>,
                                              std::pair<cv::Mat, cv::Mat>> {
 private:
@@ -13,7 +14,7 @@ private:
   cv::Mat map_x_right, map_y_right;
 
 public:
-  CameraRectify(Slot<PipelineElement::Input> input,
+  CameraRectify(Channel<PipelineElement::Input> input,
                 std::filesystem::path calibration_file);
 
   virtual PipelineElement::Output

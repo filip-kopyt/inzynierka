@@ -5,19 +5,19 @@
 
 DisparityCalculation::DisparityCalculation(
     cv::Ptr<cv::StereoMatcher> matcher,
-    Slot<std::pair<cv::Mat, cv::Mat>> input)
+    Channel<std::pair<cv::Mat, cv::Mat>> input)
     : PipelineElement(std::move(input)), _left_matcher(matcher) {
   _right_matcher = cv::ximgproc::createRightMatcher(_left_matcher);
 }
 
 cv::Mat DisparityCalculation::work(std::pair<cv::Mat, cv::Mat> &&input) {
   auto [left, right] = input;
-  cv::Mat left_scaled, right_scaled;
-  cv::resize(left, left_scaled, cv::Size(), 0.5, 0.5);
-  cv::resize(right, right_scaled, cv::Size(), 0.5, 0.5);
+  //cv::Mat left_scaled, right_scaled;
+  //cv::resize(left, left_scaled, cv::Size(), 0.5, 0.5);
+  //cv::resize(right, right_scaled, cv::Size(), 0.5, 0.5);
 
   cv::Mat dispL, dispR, filtered_disp;
-  _left_matcher->compute(left_scaled, right_scaled, dispL);
+  _left_matcher->compute(left, right, dispL);
 
   if (!use_wls_filter) {
     return dispL;
