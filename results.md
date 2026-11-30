@@ -1,5 +1,6 @@
-# Scale x1
-## Mean coverage
+# Metric benchmarks
+## Scale x1
+### Mean coverage
  - SGM HH4
    - acc = 85.8799%
    - trials = 500
@@ -22,7 +23,7 @@
    - trials = 250
    - time = 58m 15.7s
    - params = {'iters': 3, 'levels': 5, 'nr_plane': 7, 'filter_radius': 2, 'filter_niter': 1}
-## STDs of diffs
+### STDs of diffs
  - SGM HH4
    - std = 35.4676px
    - trials = 500
@@ -39,11 +40,16 @@
     - ultra degenerated
  - BM
    - std = 117.8499px
-   - trials = 500
+   - trials = 250
    - time = 21m 26.4s
    - params = {'block_size': 13, 'filter_radius': 1, 'filter_niter': 1}
    - notes:
     - close to "mean coverage" version
+ - BP
+   - std = 136.8936
+   - trails = 230
+   - time = 53m 29.3s
+   - params = {'iters': 3, 'levels': 5, 'nr_plane': 6, 'filter_radius': 2, 'filter_niter': 4}
 
 # Jetson benchmarks
 ## Scale x1

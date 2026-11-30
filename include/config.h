@@ -21,8 +21,4 @@
 
 #define PERF_TEST 1
 
-// Stop criteria
-// #define MAX_FRAMES 240
-
-// Frame sync
-// #define MAX_FRAME_TIMESTAMP_DIFF_USEC 10'000'000
+#define PERF_TEST 1

@@ -1,5 +1,7 @@
 #include "frame_writer.h"
 
+#include <fstream>
+
 FrameWriter::FrameWriter(std::filesystem::path save_loc,
                          Slot<std::pair<cv::Mat, cv::Mat>> input)
     : PipelineElement(std::move(input)) {
