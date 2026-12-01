@@ -51,7 +51,40 @@
    - time = 53m 29.3s
    - params = {'iters': 3, 'levels': 5, 'nr_plane': 6, 'filter_radius': 2, 'filter_niter': 4}
 
+# New metric
+## Scale x1
+### With prefiltering
+ - SGM_HH4
+   - value = 139.87306940450648
+   - params = {'p1': 17, 'p2': 58, 'uniqness_ratio': 0, 'sigma': 63.12411226056658, 'filter_radius': 7, 'filter_niter': 1}
+ - SGM_HH
+   - value = 166.79183757714478
+   - params = {'p1': 40, 'p2': 63, 'uniqness_ratio': 5, 'sigma': 49.30810607633374, 'filter_radius': 4, 'filter_niter': 1}
+ - BM
+   - value = 5.940481341728188
+   - params = {'block_size': 13, 'sigma': 99.25506153592757, 'filter_radius': 4, 'filter_niter': 6}
+ - BP
+   - value = 7.4509347283511795
+   - params = {'iters': 4, 'levels': 6, 'nr_plane': 7, 'sigma': 21.576548755412805, 'filter_radius': 6, 'filter_niter': 3}
+ - notes:
+   - commit name with graphs - "Prefiltering check"
+### Without prefiltering
 # Jetson benchmarks
+ - SGM_HH4
+   - value = 144.82274187210595
+   - params = {'p1': 17, 'p2': 58, 'uniqness_ratio': 0, 'sigma': 63.12411226056658, 'filter_radius': 7, 'filter_niter': 1}
+ - SGM_HH
+   - value = 166.79183757714478
+   - params = {'p1': 40, 'p2': 63, 'uniqness_ratio': 5, 'sigma': 49.30810607633374, 'filter_radius': 4, 'filter_niter': 1}
+ - BM
+   - value = 5.940481341728188
+   - params = {'block_size': 13, 'sigma': 99.25506153592757, 'filter_radius': 4, 'filter_niter': 6}
+ - BP
+   - value = 7.4509347283511795
+   - params = {'iters': 4, 'levels': 6, 'nr_plane': 7, 'sigma': 21.576548755412805, 'filter_radius': 6, 'filter_niter': 3}
+ - notes:
+   - commit id: 7452ee5416f9a83a9879632da4e2d6c51f11a44e
+
 ## Scale x1
 ```
 SGM_HH4+filter  avg= 61.02ms std= 20.22ms
