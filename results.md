@@ -67,21 +67,23 @@
    - value = 7.4509347283511795
    - params = {'iters': 4, 'levels': 6, 'nr_plane': 7, 'sigma': 21.576548755412805, 'filter_radius': 6, 'filter_niter': 3}
  - notes:
-   - commit name with graphs - "Prefiltering check"
+   - commit id: 7c8a469df74d9b0a0be36631c899739bacf5a632
 ### Without prefiltering
 # Jetson benchmarks
  - SGM_HH4
    - value = 144.82274187210595
-   - params = {'p1': 17, 'p2': 58, 'uniqness_ratio': 0, 'sigma': 63.12411226056658, 'filter_radius': 7, 'filter_niter': 1}
+   - params = {'p1': 23, 'p2': 65, 'uniqness_ratio': 3, 'filter_radius': 1, 'filter_niter': 3}
  - SGM_HH
-   - value = 166.79183757714478
-   - params = {'p1': 40, 'p2': 63, 'uniqness_ratio': 5, 'sigma': 49.30810607633374, 'filter_radius': 4, 'filter_niter': 1}
+   - value = 153.87774922327776
+   - params = {'p1': 32, 'p2': 59, 'uniqness_ratio': 0, 'filter_radius': 1, 'filter_niter': 1}
  - BM
-   - value = 5.940481341728188
-   - params = {'block_size': 13, 'sigma': 99.25506153592757, 'filter_radius': 4, 'filter_niter': 6}
+   - value = 6.203170293286039
+   - params = {'block_size': 11, 'filter_radius': 7, 'filter_niter': 3}
  - BP
-   - value = 7.4509347283511795
-   - params = {'iters': 4, 'levels': 6, 'nr_plane': 7, 'sigma': 21.576548755412805, 'filter_radius': 6, 'filter_niter': 3}
+   - value = 4.231110472756769
+   - params = {'iters': 5, 'levels': 1, 'nr_plane': 1, 'filter_radius': 7, 'filter_niter': 1}
+   - notes:
+     - Degenerated algorithm
  - notes:
    - commit id: 7452ee5416f9a83a9879632da4e2d6c51f11a44e
 
