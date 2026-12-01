@@ -85,6 +85,7 @@
      - Degenerated algorithm
  - notes:
    - commit id: 7452ee5416f9a83a9879632da4e2d6c51f11a44e
+## Scale 0.75
 
 # Jetson benchmarks
 ## Scale x1
