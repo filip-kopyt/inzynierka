@@ -8,6 +8,7 @@
 #include <thread>
 
 #include "camera_rectify.h"
+#include "config.h"
 #include "cuda_algs.h"
 #include "disparity_calculation.h"
 #include "exposure_regulator.h"
@@ -16,7 +17,6 @@
 #include "performance_tests.h"
 #include "stereo_camera.h"
 #include "video_display.h"
-#include "config.h"
 
 static bool running = true;
 
@@ -47,7 +47,6 @@ void run(std::vector<PipelineElementBase *> parts) {
   }
 }
 
-
 #if PERF_TEST == 0
 
 int main() {
@@ -73,46 +72,51 @@ int main() {
 #define TEST_MATCHER(name, matcher, dataset)                                   \
   {                                                                            \
     auto [average, std] = test_matcher(matcher, dataset);                      \
-    std::cout << name "\t\tavg=" << std::setw(6) << average               \
+    std::cout << name "\t\tavg=" << std::setw(6) << average                    \
               << "ms std=" << std::setw(6) << std << "ms\n";                   \
   }
 
 int main() {
   std::cout << std::fixed << std::setprecision(2);
 
+  const int ndisp = 256;
   for (float scale : {1.0f, 0.75f, 0.5f, 0.25f}) {
+    std::cout << "\n=== Scale x" << scale << " ===\n\n";
     auto dataset = load_dataset(scale);
-
-    std::cout << "\n=== Scale x" << scale << " ===\n";
+    std::cout << "\n";
 
     TEST_MATCHER("SGM_HH4",
-                 cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
+                 cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
                                            cv::cuda::StereoSGM::MODE_HH4),
                  dataset);
 
-    TEST_MATCHER_FILTER("SGM_HH4",
-                        cv::cuda::createStereoSGM(
-                            0, 128, 10, 120, 5, cv::cuda::StereoSGM::MODE_HH4),
-                        cv::cuda::createDisparityBilateralFilter(), dataset);
-    TEST_MATCHER("SGM_HH",
-                 cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
-                                           cv::cuda::StereoSGM::MODE_HH),
-                 dataset);
+    TEST_MATCHER_FILTER(
+        "SGM_HH4",
+        cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
+                                  cv::cuda::StereoSGM::MODE_HH4),
+        cv::cuda::createDisparityBilateralFilter(ndisp), dataset);
+    // TEST_MATCHER("SGM_HH",
+    //              cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
+    //                                        cv::cuda::StereoSGM::MODE_HH),
+    //              dataset);
 
-    TEST_MATCHER_FILTER("SGM_HH",
-                        cv::cuda::createStereoSGM(0, 128, 10, 120, 5,
-                                                  cv::cuda::StereoSGM::MODE_HH),
-                        cv::cuda::createDisparityBilateralFilter(), dataset);
+    // TEST_MATCHER_FILTER("SGM_HH",
+    //                     cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
+    //                                               cv::cuda::StereoSGM::MODE_HH),
+    //                     cv::cuda::createDisparityBilateralFilter(ndisp),
+    //                     dataset);
 
-    TEST_MATCHER("BM", cv::cuda::createStereoBM(), dataset);
+    TEST_MATCHER("BM", cv::cuda::createStereoBM(ndisp), dataset);
 
-    TEST_MATCHER_FILTER("BM", cv::cuda::createStereoBM(),
-                        cv::cuda::createDisparityBilateralFilter(), dataset);
+    TEST_MATCHER_FILTER("BM", cv::cuda::createStereoBM(ndisp),
+                        cv::cuda::createDisparityBilateralFilter(ndisp),
+                        dataset);
 
-    TEST_MATCHER("BP", cv::cuda::createStereoConstantSpaceBP(), dataset);
+    TEST_MATCHER("BP", cv::cuda::createStereoConstantSpaceBP(ndisp), dataset);
 
-    TEST_MATCHER_FILTER("BP", cv::cuda::createStereoConstantSpaceBP(),
-                        cv::cuda::createDisparityBilateralFilter(), dataset);
+    TEST_MATCHER_FILTER("BP", cv::cuda::createStereoConstantSpaceBP(ndisp),
+                        cv::cuda::createDisparityBilateralFilter(ndisp),
+                        dataset);
   }
 }
 

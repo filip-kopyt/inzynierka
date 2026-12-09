@@ -13,7 +13,7 @@
 // Enables PWM control of stereo cameras
 // TODO: Force version of libgpio available on Jetson in CMakeFiles and remove
 // this switch.
-#define ENABLE_PWM_CONTROL 0
+#define ENABLE_PWM_CONTROL 1
 
 // Camera Parameters
 #define CAM_TARGET_BRIGHTNESS 100
@@ -22,4 +22,4 @@
 #define CAM_BUF_SIZE (CAM_WIDTH * CAM_HEIGHT)
 
 // Run performance tests for different disparity algorithms
-#define PERF_TEST 0
+#define PERF_TEST 1

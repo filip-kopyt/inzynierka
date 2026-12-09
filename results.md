@@ -88,47 +88,124 @@
 ## Scale 0.75
 
 # Jetson benchmarks
-## Scale x1
+## ndisp = 128
+### Scale x1
 ```
-SGM_HH4+filter  avg= 61.02ms std= 20.22ms
-SGM_HH4         avg= 31.48ms std= 11.09ms
-SGM_HH+filter   avg= 97.52ms std= 43.98ms
-SGM_HH          avg= 60.87ms std= 23.96ms
-BM+filter       avg= 22.48ms std=  2.62ms
-BM              avg= 16.87ms std=  0.25ms
-BP+filter       avg=342.44ms std= 10.43ms
-BP              avg=343.91ms std=  6.10ms
+SGM_HH4         avg= 31.79ms std= 12.96ms
+SGM_HH4+filter  avg= 59.51ms std=  8.21ms
+SGM_HH          avg= 61.61ms std= 39.43ms
+SGM_HH+filter   avg= 95.57ms std= 27.70ms
+BM              avg= 30.09ms std=  1.69ms
+BM+filter       avg= 35.11ms std=  0.13ms
+BP              avg=344.01ms std= 11.09ms
+BP+filter       avg=341.32ms std=  6.27ms
 ```
-## Scale x0.75
+### Scale x0.75
 ```
-SGM_HH4+filter  avg= 34.58ms std=  4.79ms
-SGM_HH4         avg= 17.86ms std=  6.50ms
-SGM_HH+filter   avg= 54.68ms std=  8.49ms
-SGM_HH          avg= 34.67ms std= 11.95ms
-BM+filter       avg= 12.56ms std=  0.18ms
-BM              avg=  9.55ms std=  0.18ms
-BP+filter       avg=203.64ms std=  5.45ms
-BP              avg=204.66ms std=  1.74ms
+SGM_HH4         avg= 19.14ms std= 10.05ms
+SGM_HH4+filter  avg= 34.58ms std=  7.37ms
+SGM_HH          avg= 34.72ms std= 13.15ms
+SGM_HH+filter   avg= 54.02ms std= 13.24ms
+BM              avg= 16.73ms std=  0.17ms
+BM+filter       avg= 19.46ms std=  0.13ms
+BP              avg=205.38ms std=  7.75ms
+BP+filter       avg=203.48ms std=  4.25ms
 ```
-## Scale x0.5
+### Scale x0.5
 ```
-SGM_HH4+filter  avg= 15.67ms std=  2.32ms
-SGM_HH4         avg=  8.19ms std=  1.11ms
-SGM_HH+filter   avg= 25.05ms std=  2.13ms
-SGM_HH          avg= 16.04ms std=  3.64ms
-BM+filter       avg=  5.62ms std=  0.14ms
-BM              avg=  4.31ms std=  0.08ms
-BP+filter       avg= 72.04ms std=  2.58ms
-BP              avg= 72.58ms std=  0.92ms
+SGM_HH4         avg=  8.62ms std=  4.86ms
+SGM_HH4+filter  avg= 15.25ms std=  3.73ms
+SGM_HH          avg= 16.26ms std=  6.61ms
+SGM_HH+filter   avg= 24.66ms std=  6.57ms
+BM              avg=  7.47ms std=  0.17ms
+BM+filter       avg=  8.44ms std=  0.06ms
+BP              avg= 73.81ms std=  4.26ms
+BP+filter       avg= 71.51ms std=  2.50ms
 ```
-## Scale x0.25
+### Scale x0.25
 ```
-SGM_HH4+filter  avg=  4.53ms std=  1.17ms
-SGM_HH4         avg=  2.24ms std=  0.30ms
-SGM_HH+filter   avg=  6.74ms std=  0.68ms
-SGM_HH          avg=  4.23ms std=  0.52ms
-BM+filter       avg=  1.64ms std=  0.11ms
+SGM_HH4         avg=  2.38ms std=  1.30ms
+SGM_HH4+filter  avg=  4.29ms std=  1.16ms
+SGM_HH          avg=  4.36ms std=  2.14ms
+SGM_HH+filter   avg=  6.71ms std=  2.12ms
+BM              avg=  2.21ms std=  0.13ms
+BM+filter       avg=  2.29ms std=  0.09ms
+BP              avg= 18.67ms std=  1.49ms
+BP+filter       avg= 17.86ms std=  0.78ms
+```
+
+## ndisp = 64
+### Scale x1
+```
+SGM_HH4         avg= 20.20ms std=  9.86ms
+SGM_HH4+filter  avg= 43.13ms std=  6.10ms
+SGM_HH          avg= 35.69ms std= 11.21ms
+SGM_HH+filter   avg= 62.20ms std= 12.74ms
+BM              avg= 17.62ms std=  0.33ms
+BM+filter       avg= 23.32ms std=  0.21ms
+```
+### Scale x0.75
+```
+SGM_HH4         avg= 10.95ms std=  5.64ms
+SGM_HH4+filter  avg= 23.93ms std=  3.92ms
+SGM_HH          avg= 19.53ms std=  5.40ms
+SGM_HH+filter   avg= 34.92ms std=  6.08ms
+BM              avg=  9.46ms std=  0.12ms
+BM+filter       avg= 12.52ms std=  0.09ms
+```
+### Scale x0.5
+```
+SGM_HH4         avg=  5.04ms std=  1.68ms
+SGM_HH4+filter  avg= 10.82ms std=  1.82ms
+SGM_HH          avg=  9.22ms std=  2.82ms
+SGM_HH+filter   avg= 15.98ms std=  3.17ms
+BM              avg=  4.29ms std=  0.06ms
+BM+filter       avg=  5.63ms std=  0.08ms
+```
+### Scale x0.25
+```
+SGM_HH4         avg=  1.53ms std=  0.41ms
+SGM_HH4+filter  avg=  3.07ms std=  0.20ms
+SGM_HH          avg=  2.65ms std=  0.46ms
+SGM_HH+filter   avg=  4.53ms std=  0.70ms
 BM              avg=  1.36ms std=  0.02ms
-BP+filter       avg= 17.82ms std=  0.89ms
-BP              avg= 18.55ms std=  0.74ms
+BM+filter       avg=  1.66ms std=  0.02ms
+```
+
+## ndisp = 256
+### Scale x1
+```
+SGM_HH4         avg= 58.90ms std= 24.96ms
+SGM_HH4+filter  avg= 99.12ms std= 31.54ms
+BM              avg= 52.75ms std=  0.38ms
+BM+filter       avg= 56.96ms std=  0.23ms
+BP              avg=356.29ms std= 12.91ms
+BP+filter       avg=355.42ms std=  7.28ms
+```
+### Scale x0.75
+```
+SGM_HH4         avg= 33.55ms std= 17.26ms
+SGM_HH4+filter  avg= 56.43ms std= 14.82ms
+BM              avg= 29.39ms std=  0.27ms
+BM+filter       avg= 30.61ms std=  0.25ms
+BP              avg=212.76ms std= 10.31ms
+BP+filter       avg=209.94ms std=  5.27ms
+```
+### Scale x0.5
+```
+SGM_HH4         avg= 15.27ms std=  8.99ms
+SGM_HH4+filter  avg= 25.04ms std=  6.58ms
+BM              avg= 11.95ms std=  0.24ms
+BM+filter       avg= 12.23ms std=  0.19ms
+BP              avg= 76.26ms std=  4.81ms
+BP+filter       avg= 74.78ms std=  2.89ms
+```
+### Scale x0.25
+```
+SGM_HH4         avg=  3.83ms std=  2.36ms
+SGM_HH4+filter  avg=  6.62ms std=  2.15ms
+BM              avg=  3.29ms std=  0.13ms
+BM+filter       avg=  3.22ms std=  0.01ms
+BP              avg= 19.55ms std=  1.64ms
+BP+filter       avg= 18.83ms std=  0.95ms
 ```
