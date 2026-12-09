@@ -67,7 +67,7 @@
    - value = 5.870488343471945
    - params = {'iters': 5, 'levels': 1, 'nr_plane': 1}
  - notes:
-   - commit id: 7c8a469df74d9b0a0be36631c899739bacf5a632
+   - commit id: 8d3fa1a9ab310a4d7a5e6ce17c503d946a672bcf
 ### With prefiltering
  - SGM_HH4
    - value = 144.82274187210595
