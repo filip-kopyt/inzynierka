@@ -53,22 +53,22 @@
 
 # New metric
 ## Scale x1
-### With prefiltering
- - SGM_HH4
-   - value = 139.87306940450648
-   - params = {'p1': 17, 'p2': 58, 'uniqness_ratio': 0, 'sigma': 63.12411226056658, 'filter_radius': 7, 'filter_niter': 1}
- - SGM_HH
-   - value = 166.79183757714478
-   - params = {'p1': 40, 'p2': 63, 'uniqness_ratio': 5, 'sigma': 49.30810607633374, 'filter_radius': 4, 'filter_niter': 1}
- - BM
-   - value = 5.940481341728188
-   - params = {'block_size': 13, 'sigma': 99.25506153592757, 'filter_radius': 4, 'filter_niter': 6}
- - BP
-   - value = 7.4509347283511795
-   - params = {'iters': 4, 'levels': 6, 'nr_plane': 7, 'sigma': 21.576548755412805, 'filter_radius': 6, 'filter_niter': 3}
- - notes:
-   - commit id: 7c8a469df74d9b0a0be36631c899739bacf5a632
 ### Without prefiltering
+ - SGM_HH4
+   - value = 204.31344332319395
+   - params = {'p1': 20, 'p2': 70, 'uniqness_ratio': 3, 'filter_radius': 1, 'filter_niter': 3}
+ - SGM_HH
+   - value = 203.02960030028717
+   - params = {'p1': 28, 'p2': 61, 'uniqness_ratio': 0, 'filter_radius': 1, 'filter_niter': 1}
+ - BM
+   - value = 10.30040861623599
+   - params = {'block_size': 5, 'filter_radius': 3, 'filter_niter': 1}
+ - BP
+   - value = 5.870488343471945
+   - params = {'iters': 5, 'levels': 1, 'nr_plane': 1}
+ - notes:
+   - commit id: 8d3fa1a9ab310a4d7a5e6ce17c503d946a672bcf
+### With prefiltering
  - SGM_HH4
    - value = 144.82274187210595
    - params = {'p1': 23, 'p2': 65, 'uniqness_ratio': 3, 'filter_radius': 1, 'filter_niter': 3}
@@ -77,9 +77,9 @@
    - params = {'p1': 32, 'p2': 59, 'uniqness_ratio': 0, 'filter_radius': 1, 'filter_niter': 1}
  - BM
    - value = 6.203170293286039
-   - params = {'block_size': 11, 'filter_radius': 7, 'filter_niter': 3}
+   - params = {'block_size': 5, 'filter_radius': 3, 'filter_niter': 1}
  - BP
-   - value = 4.231110472756769
+   - value = 5.870488343471945
    - params = {'iters': 5, 'levels': 1, 'nr_plane': 1, 'filter_radius': 7, 'filter_niter': 1}
    - notes:
      - Degenerated algorithm
