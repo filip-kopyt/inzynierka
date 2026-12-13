@@ -90,6 +90,41 @@
    - commit id: 7452ee5416f9a83a9879632da4e2d6c51f11a44e
 
 ## Scale 0.75
+ - SGM_HH4
+   - value = 110.62262166473096
+   - params = {'p1': 16, 'p2': 35, 'uniqness_ratio': 3, 'filter_radius': 1, 'filter_niter': 7}
+ - SGM_HH
+   - value = 111.42122747314264
+   - params = ...
+ - BM
+   - value = 5.507981029247054
+   - params = {'block_size': 3, 'filter_radius': 1, 'filter_niter': 1}
+ - BP
+   - value = 4.628984438450526
+   - params = {'iters': 4, 'levels': 1, 'nr_plane': 1}
+   - notes:
+     - Degenerated algorithm
+ - notes:
+   - commit id: 103aeb4b033d71e00b4de42e96c631b3c618321a
+
+## Scale 0.50
+ - SGM_HH4
+   - value = 52.6921399534787
+   - params = {'p1': 13, 'p2': 26, 'uniqness_ratio': 5, 'filter_radius': 1, 'filter_niter': 2}
+ - SGM_HH
+   - value = 56.14396602915348
+   - params = {'p1': 15, 'p2': 20, 'uniqness_ratio': 4, 'filter_radius': 1, 'filter_niter': 1}
+ - BM
+   - value = 3.0122508950582483
+   - params = {'block_size': 5, 'filter_radius': 2, 'filter_niter': 1}
+ - BP
+   - value = 3.1891398035794962
+   - params = {'iters': 4, 'levels': 1, 'nr_plane': 1}
+   - notes:
+     - Degenerated algorithm
+ - notes:
+   - commit id: 31710ccd71be5577edc28ea75ce8c3cb1d069cd1
+
 
 # Jetson benchmarks
 ## ndisp = 128
