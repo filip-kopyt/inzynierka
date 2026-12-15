@@ -1,4 +1,7 @@
 #include <chrono>
+#include <fstream>
+#include <string>
+#include <vector>
 #include <iomanip>
 #include <ios>
 #include <iostream>
@@ -62,61 +65,78 @@ int main() {
 
 #else
 
-#define TEST_MATCHER_FILTER(name, matcher, filter, dataset)                    \
-  {                                                                            \
-    auto [average, std] = test_matcher(matcher, filter, dataset);              \
-    std::cout << name "+filter\tavg=" << std::setw(6) << average               \
-              << "ms std=" << std::setw(6) << std << "ms\n";                   \
+// Times one algorithm with and without the CUDA disparity post-processing
+// filter. `filter_ndisp` is the number of disparities in the units of the
+// algorithm's output (StereoSGM returns disparities multiplied by 16).
+template <typename MakeMatcher>
+static void run_test(const std::string &name, MakeMatcher make_matcher,
+                     int ndisp, int filter_ndisp, float scale,
+                     const Dataset &dataset, std::ostream &csv) {
+  for (const bool use_filter : {false, true}) {
+    const std::string label = name + (use_filter ? "+filter" : "");
+    try {
+      auto filter =
+          use_filter ? cv::cuda::createDisparityBilateralFilter(filter_ndisp)
+                     : cv::Ptr<cv::cuda::DisparityBilateralFilter>();
+      const auto [mean, std] = time_matcher(make_matcher(), filter, dataset);
+      std::cout << std::left << std::setw(16) << label << std::right
+                << "avg=" << std::setw(7) << mean << "ms std=" << std::setw(7)
+                << std << "ms\n";
+      csv << ndisp << ',' << scale << ',' << name << ',' << use_filter << ','
+          << mean << ',' << std << '\n';
+    } catch (const cv::Exception &e) {
+      std::cout << std::left << std::setw(16) << label << std::right
+                << "FAILED: " << e.what() << '\n';
+      csv << ndisp << ',' << scale << ',' << name << ',' << use_filter
+          << ",nan,nan\n";
+    }
   }
+}
 
-#define TEST_MATCHER(name, matcher, dataset)                                   \
-  {                                                                            \
-    auto [average, std] = test_matcher(matcher, dataset);                      \
-    std::cout << name "\t\tavg=" << std::setw(6) << average                    \
-              << "ms std=" << std::setw(6) << std << "ms\n";                   \
-  }
-
-int main() {
+// Usage: cam_reader [ndisp...]   (default: 64 128 256)
+// Results are printed and written to perf_results.csv.
+int main(int argc, char **argv) {
   std::cout << std::fixed << std::setprecision(2);
 
-  const int ndisp = 256;
-  for (float scale : {1.0f, 0.75f, 0.5f, 0.25f}) {
-    std::cout << "\n=== Scale x" << scale << " ===\n\n";
-    auto dataset = load_dataset(scale);
-    std::cout << "\n";
+  std::vector<int> ndisps;
+  for (int i = 1; i < argc; i++) {
+    ndisps.push_back(std::stoi(argv[i]));
+  }
+  if (ndisps.empty()) {
+    ndisps = {64, 128, 256};
+  }
 
-    TEST_MATCHER("SGM_HH4",
-                 cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
-                                           cv::cuda::StereoSGM::MODE_HH4),
-                 dataset);
+  std::ofstream csv("perf_results.csv");
+  csv << "ndisp,scale,algorithm,postfilter,mean_ms,std_ms\n";
 
-    TEST_MATCHER_FILTER(
-        "SGM_HH4",
-        cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
-                                  cv::cuda::StereoSGM::MODE_HH4),
-        cv::cuda::createDisparityBilateralFilter(ndisp), dataset);
-    // TEST_MATCHER("SGM_HH",
-    //              cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
-    //                                        cv::cuda::StereoSGM::MODE_HH),
-    //              dataset);
+  for (const float scale : {1.0f, 0.75f, 0.5f, 0.25f}) {
+    const auto dataset = load_dataset(scale);
 
-    // TEST_MATCHER_FILTER("SGM_HH",
-    //                     cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
-    //                                               cv::cuda::StereoSGM::MODE_HH),
-    //                     cv::cuda::createDisparityBilateralFilter(ndisp),
-    //                     dataset);
+    for (const int ndisp : ndisps) {
+      std::cout << "\n=== ndisp = " << ndisp << ", scale x" << scale
+                << " ===\n\n";
 
-    TEST_MATCHER("BM", cv::cuda::createStereoBM(ndisp), dataset);
-
-    TEST_MATCHER_FILTER("BM", cv::cuda::createStereoBM(ndisp),
-                        cv::cuda::createDisparityBilateralFilter(ndisp),
-                        dataset);
-
-    TEST_MATCHER("BP", cv::cuda::createStereoConstantSpaceBP(ndisp), dataset);
-
-    TEST_MATCHER_FILTER("BP", cv::cuda::createStereoConstantSpaceBP(ndisp),
-                        cv::cuda::createDisparityBilateralFilter(ndisp),
-                        dataset);
+      run_test(
+          "SGM_HH4",
+          [&] {
+            return cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
+                                             cv::cuda::StereoSGM::MODE_HH4);
+          },
+          ndisp, ndisp * 16, scale, dataset, csv);
+      run_test(
+          "SGM_HH",
+          [&] {
+            return cv::cuda::createStereoSGM(0, ndisp, 10, 120, 5,
+                                             cv::cuda::StereoSGM::MODE_HH);
+          },
+          ndisp, ndisp * 16, scale, dataset, csv);
+      run_test(
+          "BM", [&] { return cv::cuda::createStereoBM(ndisp); }, ndisp, ndisp,
+          scale, dataset, csv);
+      run_test(
+          "BP", [&] { return cv::cuda::createStereoConstantSpaceBP(ndisp); },
+          ndisp, ndisp, scale, dataset, csv);
+    }
   }
 }
 

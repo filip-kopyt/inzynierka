@@ -4,3 +4,7 @@
 build
 SSD
 playground.ipynb
+__pycache__
+results/metric/cache
+perf_results.csv
+results/metric/overnight.log

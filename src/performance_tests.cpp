@@ -1,9 +1,11 @@
 #include "performance_tests.h"
 
 #include <array>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <stdexcept>
 #include <opencv2/imgproc.hpp>
 #include <opencv2/stereo.hpp>
 #include <utility>
@@ -22,10 +24,17 @@ struct Remaps {
   cv::Mat map_rx, map_ry;
 };
 
-// Where are the frames
-const std::filesystem::path DATA_FOLDER = "/home/noembedded/tests/multithreaded_cameras_reading/SSD";
-// How many times to repeat calculating disparity for one frames
+// Where are the frames (can be overridden with the PERF_DATA_FOLDER variable)
+const std::filesystem::path DEFAULT_DATA_FOLDER = "/home/noembedded/tests/multithreaded_cameras_reading/SSD";
+// How many times to repeat calculating disparity for one frame
 const size_t RUNS = 10;
+// Untimed passes over the dataset before measuring
+const size_t WARMUP_RUNS = 1;
+
+static std::filesystem::path data_folder() {
+  const char *env = std::getenv("PERF_DATA_FOLDER");
+  return env != nullptr ? std::filesystem::path(env) : DEFAULT_DATA_FOLDER;
+}
 // Which frames to use in testing the performance
 const std::array DATA_SERIES = {
     DataRange{.series_id = 0, .start_frame_id = 50, .end_frame_id = 100},
@@ -56,18 +65,22 @@ static inline Remaps load_remaps() {
       .map_lx = map1x, .map_ly = map1y, .map_rx = map2x, .map_ry = map2y};
 }
 
-std::vector<std::pair<cv::Mat, cv::Mat>> load_dataset(float scale) {
-  std::vector<std::pair<cv::Mat, cv::Mat>> ret;
+Dataset load_dataset(float scale) {
+  Dataset ret;
+  const auto folder = data_folder();
   const auto remaps = load_remaps();
   std::cout << "dataset loading\n";
 
   for (const auto &series : DATA_SERIES) {
     for (int frame_id = series.start_frame_id; frame_id < series.end_frame_id;
          frame_id++) {
-      auto filepath = DATA_FOLDER /
+      auto filepath = folder /
                       ("frames" + std::to_string(series.series_id)) /
                       ("frame" + std::to_string(frame_id) + ".raw");
       std::ifstream file{filepath, std::ios_base::binary | std::ios_base::in};
+      if (!file) {
+        throw std::runtime_error("cannot open " + filepath.string());
+      }
       auto databuf = std::vector(std::istreambuf_iterator{file}, {});
       cv::Mat frames_merged =
           cv::Mat(CAM_HEIGHT, CAM_WIDTH * 2, CV_8UC1, databuf.data()).clone();
